@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funciones y gráficas · Actividad autocorregible</title>
+  <meta name="description" content="Proyecto HTML para GitHub Pages con actividades autocorregibles de funciones y gráficas para 2º ESO.">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    window.EMAILJS_PUBLIC_KEY = 'TU_PUBLIC_KEY';
+    if (window.emailjs) {
+      emailjs.init({ publicKey: window.EMAILJS_PUBLIC_KEY });
+    }
+  </script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__inner">
+      <div>
+        <p class="eyebrow">2º ESO · Matemáticas</p>
+        <h1>Funciones y gráficas</h1>
+        <p class="lead">Actividad autocorregible para GitHub Pages con lenguaje matemático en LaTeX, gráficas exactas en SVG/JavaScript, un ejemplo con GeoGebra y envío de resultados mediante EmailJS.</p>
+      </div>
+      <div class="card compact">
+        <h2>Alumno/a</h2>
+        <label>Nombre
+          <input id="studentName" type="text" placeholder="Escribe tu nombre y apellidos">
+        </label>
+        <label>Grupo
+          <input id="studentGroup" type="text" placeholder="2º ESO A">
+        </label>
+        <div class="actions two-col">
+          <button id="startBtn" class="primary">Guardar datos</button>
+          <button id="newAttemptBtn" class="secondary">Nuevo intento</button>
+        </div>
+        <p id="attemptInfo" class="muted">Intento actual: 1</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Instrucciones</h2>
+      <p>Responde todas las actividades y pulsa <strong>Corregir</strong>. Verás la corrección en pantalla, la puntuación, y podrás empezar otro intento incluso cambiando el nombre. Los resultados se guardan en este navegador y, si configuras EmailJS, también se envían por correo.</p>
+      <ul class="nice-list">
+        <li>Las expresiones matemáticas aparecen en LaTeX, por ejemplo: $f(x)=2x-3$.</li>
+        <li>Las gráficas se dibujan de forma exacta con SVG y JavaScript.</li>
+        <li>El proyecto funciona en GitHub Pages sin backend.</li>
+      </ul>
+    </section>
+
+    <section class="grid-two">
+      <article class="card">
+        <h2>1. Lenguaje matemático</h2>
+        <p>Recuerda: en un punto $A(x,y)$, <strong>x</strong> es la <em>abscisa</em> y <strong>y</strong> es la <em>ordenada</em>.</p>
+        <div class="question" data-id="q1" data-type="text-exact">
+          <p><strong>1.</strong> En el punto $P(-3,4)$, escribe primero la abscisa y luego la ordenada separadas por coma.</p>
+          <input type="text" data-answer="-3,4" placeholder="Ejemplo: 2,-5">
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question" data-id="q2" data-type="single">
+          <p><strong>2.</strong> ¿En qué cuadrante está el punto $Q(-2,-5)$?</p>
+          <label><input type="radio" name="q2" value="I"> Primer cuadrante</label>
+          <label><input type="radio" name="q2" value="II"> Segundo cuadrante</label>
+          <label><input type="radio" name="q2" value="III"> Tercer cuadrante</label>
+          <label><input type="radio" name="q2" value="IV"> Cuarto cuadrante</label>
+          <div class="feedback"></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>2. Plano cartesiano</h2>
+        <p>Observa la gráfica y responde.</p>
+        <div id="graph-points" class="graph"></div>
+        <div class="question" data-id="q3" data-type="text-exact">
+          <p><strong>3.</strong> Escribe las coordenadas del punto <strong>A</strong> con formato $(x,y)$.</p>
+          <input type="text" data-answer="(-4,3)" placeholder="(-4,3)">
+          <div class="feedback"></div>
+        </div>
+        <div class="question" data-id="q4" data-type="text-exact">
+          <p><strong>4.</strong> Escribe las coordenadas del punto <strong>C</strong> con formato $(x,y)$.</p>
+          <input type="text" data-answer="(3,-2)" placeholder="(3,-2)">
+          <div class="feedback"></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid-two">
+      <article class="card">
+        <h2>3. Concepto de función</h2>
+        <div class="question" data-id="q5" data-type="single">
+          <p><strong>5.</strong> ¿Cuál de estas relaciones es una función?</p>
+          <label><input type="radio" name="q5" value="a"> A un número le corresponden sus dos opuestos.</label>
+          <label><input type="radio" name="q5" value="b"> A cada hora del día le corresponde una temperatura.</label>
+          <label><input type="radio" name="q5" value="c"> A una estatura le corresponden todos los números de calzado posibles.</label>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question" data-id="q6" data-type="single">
+          <p><strong>6.</strong> Si $f(x)=\dfrac{3x-1}{x}$, ¿existe imagen para $x=0$?</p>
+          <label><input type="radio" name="q6" value="si"> Sí</label>
+          <label><input type="radio" name="q6" value="no"> No</label>
+          <div class="feedback"></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>4. Gráfica de una función lineal</h2>
+        <p>La función representada es $f(x)=2x-1$.</p>
+        <div id="graph-line" class="graph"></div>
+        <div class="question" data-id="q7" data-type="numeric">
+          <p><strong>7.</strong> Calcula $f(3)$.</p>
+          <input type="number" step="any" data-answer="5" placeholder="Resultado">
+          <div class="feedback"></div>
+        </div>
+        <div class="question" data-id="q8" data-type="text-exact">
+          <p><strong>8.</strong> Escribe el punto de corte con el eje Y con formato $(0,y)$.</p>
+          <input type="text" data-answer="(0,-1)" placeholder="(0,-1)">
+          <div class="feedback"></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid-two">
+      <article class="card">
+        <h2>5. Dominio, recorrido y continuidad</h2>
+        <p>Observa la función por tramos:</p>
+        <div class="formula-box">$$g(x)=\begin{cases}x+2 & \text{si } x&lt;1\\4 & \text{si } x=1\\-x+6 & \text{si } x&gt;1\end{cases}$$</div>
+        <div class="question" data-id="q9" data-type="single">
+          <p><strong>9.</strong> ¿Es continua en $x=1$?</p>
+          <label><input type="radio" name="q9" value="si"> Sí</label>
+          <label><input type="radio" name="q9" value="no"> No</label>
+          <div class="feedback"></div>
+        </div>
+        <div class="question" data-id="q10" data-type="text-contains">
+          <p><strong>10.</strong> Escribe el dominio. Basta con indicar que son <em>todos los números reales</em>.</p>
+          <input type="text" data-answer="todos los numeros reales" placeholder="Dominio">
+          <div class="feedback"></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>6. Crecimiento y decrecimiento</h2>
+        <div id="graph-cubic" class="graph"></div>
+        <div class="question" data-id="q11" data-type="single">
+          <p><strong>11.</strong> En el tramo aproximado entre $x=-3$ y $x=-1$, la función...</p>
+          <label><input type="radio" name="q11" value="crece"> crece</label>
+          <label><input type="radio" name="q11" value="decrece"> decrece</label>
+          <div class="feedback"></div>
+        </div>
+        <div class="question" data-id="q12" data-type="single">
+          <p><strong>12.</strong> ¿Tiene la gráfica un máximo relativo?</p>
+          <label><input type="radio" name="q12" value="si"> Sí</label>
+          <label><input type="radio" name="q12" value="no"> No</label>
+          <div class="feedback"></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>7. Ejemplo con GeoGebra</h2>
+      <p>Este applet muestra una parábola. En GitHub Pages funciona online mediante el script oficial de GeoGebra.</p>
+      <div class="geogebra-wrap">
+        <div id="ggb-element"></div>
+      </div>
+      <p class="muted">Si GeoGebra no carga, el resto del proyecto seguirá funcionando.</p>
+    </section>
+
+    <section class="card">
+      <h2>8. Resultado</h2>
+      <div class="score-panel">
+        <div>
+          <p class="muted">Puntuación</p>
+          <p id="scoreText" class="score">0 / 12</p>
+        </div>
+        <div>
+          <p class="muted">Porcentaje</p>
+          <p id="percentText" class="score">0 %</p>
+        </div>
+        <div>
+          <p class="muted">Estado</p>
+          <p id="statusText" class="score">Pendiente</p>
+        </div>
+      </div>
+      <div class="actions wrap">
+        <button id="gradeBtn" class="primary">Corregir</button>
+        <button id="showBtn" class="secondary">Mostrar soluciones</button>
+        <button id="sendBtn" class="secondary">Enviar resultados por email</button>
+        <button id="downloadBtn" class="secondary">Descargar resultados en JSON</button>
+      </div>
+      <div id="globalFeedback" class="feedback-global"></div>
+    </section>
+
+    <section class="card">
+      <h2>Historial de intentos</h2>
+      <div id="history"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Proyecto preparado para GitHub Pages. Personaliza el correo en <code>js/app.js</code> y sigue el <code>README.md</code>.</p>
+  </footer>
+
+  <script src="https://cdn.geogebra.org/apps/deployggb.js"></script>
+  <script>
+    window.addEventListener('load', function () {
+      if (window.GGBApplet) {
+        const params = {
+          appName: 'graphing',
+          width: 720,
+          height: 420,
+          showToolBar: false,
+          showAlgebraInput: false,
+          showMenuBar: false,
+          enableShiftDragZoom: true,
+          material_id: 'mJ6p42b2'
+        };
+        const applet = new GGBApplet(params, true);
+        applet.inject('ggb-element');
+      }
+    });
+  </script>
+</body>
+</html>
